@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import {
-  getAdminAuth,
   getAdminDb,
   hasFirebaseAdminConfig,
 } from "@/lib/firebase/admin";
+import { getAdminAuth } from "@/lib/firebase/admin-auth";
 import {
   ADMIN_SESSION_COOKIE,
   SESSION_EXPIRES_IN_MS,

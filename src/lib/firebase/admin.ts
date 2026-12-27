@@ -1,5 +1,4 @@
 import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
-import { getAuth, type Auth } from "firebase-admin/auth";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
 
 /**
@@ -17,7 +16,7 @@ export function hasFirebaseAdminConfig(): boolean {
 
 let cachedApp: App | null = null;
 
-function getAdminApp(): App {
+export function getAdminApp(): App {
   if (cachedApp) return cachedApp;
   const existing = getApps()[0];
   if (existing) {
@@ -42,8 +41,4 @@ function getAdminApp(): App {
 
 export function getAdminDb(): Firestore {
   return getFirestore(getAdminApp());
-}
-
-export function getAdminAuth(): Auth {
-  return getAuth(getAdminApp());
 }

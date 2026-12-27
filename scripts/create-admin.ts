@@ -3,10 +3,10 @@ import path from "node:path";
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import {
-  getAdminAuth,
   getAdminDb,
   hasFirebaseAdminConfig,
 } from "../src/lib/firebase/admin";
+import { getAdminAuth } from "../src/lib/firebase/admin-auth";
 
 function loadEnvFile(filePath: string): void {
   if (!fs.existsSync(filePath)) return;
